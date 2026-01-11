@@ -14,32 +14,33 @@ Due to GPU- and platform-specific dependencies, some packages (notably PyTorch a
 
 ## Repository Structure
 
+```
 AffNet_LP/
-├── affNet_ogb/ # Link Prediction on OGB datasets
-│ ├── predict_link.py # Main link prediction entry point
-│ ├── load.py # Data loading utilities
-│ ├── models.py # Model definitions
-│ ├── utils.py # Helper functions
-│ └── Ablations/ # Ablation study scripts (separate)
-│ ├── *.py
+├── affNet_ogb/                     # Link Prediction on OGB datasets
+│   ├── predict_link.py             # Main link prediction entry point
+│   ├── load.py                     # Data loading utilities
+│   ├── models.py                   # Model definitions
+│   ├── utils.py                    # Helper functions
+│   └── Ablations/                  # Ablation study scripts (separate)
+│       ├── *.py
 │
-├── affNet_nonogb/ # Link Prediction on non-OGB datasets
-│ ├── predict_link.py
-│ ├── load.py
-│ ├── models.py
-│ └── utils.py
+├── affNet_nonogb/                  # Link Prediction on non-OGB datasets
+│   ├── predict_link.py
+│   ├── load.py
+│   ├── models.py
+│   └── utils.py
 │
-├── AffNetR/ # Recommendation module
-│ ├── predict_rec.py
-│ └── utils.py
+├── AffNetR/                        # Recommendation module
+│   ├── predict_rec.py
+│   └── utils.py
 │
 ├── requirements.txt
 └── README.md
-
+```
 
 ### Notes on Structure
 - **`affNet_ogb/`** contains **only the main pipeline** (`predict_link.py`) and shared utilities.
-- **All ablation-related scripts have been moved out** of the main pipeline into  
+- **All ablation-related scripts** for OGB datasets are located under  
   **`affNet_ogb/Ablations/`**.
 - **`affNet_nonogb/`** mirrors the same core structure for non-OGB datasets.
 - **`AffNetR/`** contains the recommender system implementation.
@@ -61,11 +62,98 @@ AffNet_LP/
 
 ### Step 1: Create and activate a virtual environment
 
-From the project root:
-
 ```powershell
 py -3.10 -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+```
 
+---
 
+### Step 2: Install PyTorch (CUDA 11.8)
+
+```powershell
+python -m pip install torch==2.1.0 --index-url https://download.pytorch.org/whl/cu118
+```
+
+CPU-only installation:
+
+```powershell
+python -m pip install torch==2.1.0
+```
+
+---
+
+### Step 3: Install core dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+> `requirements.txt` intentionally excludes CUDA-specific PyTorch and PyTorch Geometric wheels.
+
+---
+
+### Step 4: Install PyTorch Geometric (CUDA 11.8)
+
+```powershell
+python -m pip install torch-scatter torch-sparse torch-cluster torch-spline-conv `
+  -f https://data.pyg.org/whl/torch-2.1.0+cu118.html
+
+python -m pip install torch-geometric
+```
+
+---
+
+## Running Experiments
+
+### Link Prediction (OGB datasets)
+
+```powershell
+python affNet_ogb/predict_link.py
+```
+
+### Link Prediction (Non-OGB datasets)
+
+```powershell
+python affNet_nonogb/predict_link.py
+```
+
+### Ablation Studies (OGB only)
+
+```powershell
+python affNet_ogb/Ablations/<script_name>.py
+```
+
+### Recommendation
+
+```powershell
+python AffNetR/predict_rec.py
+```
+
+---
+
+## NumPy and TensorFlow Compatibility
+
+- TensorFlow **2.10.1** is **not compatible with NumPy 2.x**
+- NumPy must be `< 2`
+
+```powershell
+python -m pip install "numpy<2"
+```
+
+---
+
+## Tested Environment
+
+- Python: 3.10.x  
+- PyTorch: 2.1.0 (CUDA 11.8)  
+- TensorFlow: 2.10.1  
+- NumPy: 1.26.x  
+- matplotlib: 3.8.4  
+
+---
+
+## License
+
+MIT License.
