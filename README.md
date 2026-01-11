@@ -107,28 +107,23 @@ python -m pip install torch-geometric
 
 ## Running Experiments
 
-### Link Prediction (OGB datasets)
-
-```powershell
-python affNet_ogb/predict_link.py
-```
-
 ### Link Prediction (Non-OGB datasets)
 
 ```powershell
-python affNet_nonogb/predict_link.py
+python affNet_nonogb/predict_link.py --dataset=Cora --emb_features=358 --n_heads=4 --max_nodes=2708 --init_lr=0.002 --epochs=2000
+
 ```
 
-### Ablation Studies (OGB only)
+### Link Prediction (OGB datasets)
 
 ```powershell
-python affNet_ogb/Ablations/<script_name>.py
+python predictaffNet_ogb/_link_noisy.py --dataset=ogbl-collab --emb_features=80 --n_heads=4 --max_nodes=4000 --init_lr=0.001 --epochs=1000
 ```
 
 ### Recommendation
 
 ```powershell
-python AffNetR/predict_rec.py
+python AffNetR/main.py --dataset=MovieLens1M --emb_features=16  --num_heads=4 --test_frac=0.3 --init_lr=0.1 --lr_decay=0.98 --dropout=0.5 --k=20 --epochs=50
 ```
 
 ---
