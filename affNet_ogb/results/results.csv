@@ -1,0 +1,4 @@
+dataset,nodes,features,classes,directed,emb_features,n_heads,max_nodes,init_lr,train_frac,epochs,edge_h,aff_h,min_beta,max_beta,metric_name,metric_value,metric_std,auc_value,auc_std,elapsed,seed
+ogbl-collab,235868,128,0,False,80,4,20000,0.0010,0.8000,2000,0.0000,0.7981,2.1593,2.9876,hits@50,0.7802,0.0548,0.9470,0.0084,1007.2000,13
+ogbl-ppa,576289,58,0,False,58,4,20000,0.0010,0.8000,2000,0.0000,0.7560,2.0282,2.7848,hits@100,0.8219,0.0639,0.9338,0.0224,7627.6000,13
+ogbl-citation2,2927963,128,0,False,128,4,20000,0.0001,0.8000,2000,0.0000,0.6616,1.2509,1.5169,mrr,0.1131,0.0355,0.8936,0.0139,2814.0000,13

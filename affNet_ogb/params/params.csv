@@ -1,0 +1,4 @@
+dataset,nodes,features,classes,directed,emb_features,n_heads,max_nodes,pca_preserve,init_lr,epochs
+ogbl-ppa,576289,58,0,FALSE,58,4,20000,1,0.001,1000
+ogbl-collab,235868,128,0,FALSE,80,4,20000,1,0.001,2000
+ogbl-citation2,2927963,128,0,FALSE,128,4,20000,1,0.0001,2000
